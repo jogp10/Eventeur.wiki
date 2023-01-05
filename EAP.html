@@ -1,0 +1,1679 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>EAP.md</title>
+<meta http-equiv="Content-type" content="text/html;charset=UTF-8">
+
+<style>
+/* https://github.com/microsoft/vscode/blob/master/extensions/markdown-language-features/media/markdown.css */
+/*---------------------------------------------------------------------------------------------
+ *  Copyright (c) Microsoft Corporation. All rights reserved.
+ *  Licensed under the MIT License. See License.txt in the project root for license information.
+ *--------------------------------------------------------------------------------------------*/
+
+body {
+	font-family: var(--vscode-markdown-font-family, -apple-system, BlinkMacSystemFont, "Segoe WPC", "Segoe UI", "Ubuntu", "Droid Sans", sans-serif);
+	font-size: var(--vscode-markdown-font-size, 14px);
+	padding: 0 26px;
+	line-height: var(--vscode-markdown-line-height, 22px);
+	word-wrap: break-word;
+}
+
+#code-csp-warning {
+	position: fixed;
+	top: 0;
+	right: 0;
+	color: white;
+	margin: 16px;
+	text-align: center;
+	font-size: 12px;
+	font-family: sans-serif;
+	background-color:#444444;
+	cursor: pointer;
+	padding: 6px;
+	box-shadow: 1px 1px 1px rgba(0,0,0,.25);
+}
+
+#code-csp-warning:hover {
+	text-decoration: none;
+	background-color:#007acc;
+	box-shadow: 2px 2px 2px rgba(0,0,0,.25);
+}
+
+body.scrollBeyondLastLine {
+	margin-bottom: calc(100vh - 22px);
+}
+
+body.showEditorSelection .code-line {
+	position: relative;
+}
+
+body.showEditorSelection .code-active-line:before,
+body.showEditorSelection .code-line:hover:before {
+	content: "";
+	display: block;
+	position: absolute;
+	top: 0;
+	left: -12px;
+	height: 100%;
+}
+
+body.showEditorSelection li.code-active-line:before,
+body.showEditorSelection li.code-line:hover:before {
+	left: -30px;
+}
+
+.vscode-light.showEditorSelection .code-active-line:before {
+	border-left: 3px solid rgba(0, 0, 0, 0.15);
+}
+
+.vscode-light.showEditorSelection .code-line:hover:before {
+	border-left: 3px solid rgba(0, 0, 0, 0.40);
+}
+
+.vscode-light.showEditorSelection .code-line .code-line:hover:before {
+	border-left: none;
+}
+
+.vscode-dark.showEditorSelection .code-active-line:before {
+	border-left: 3px solid rgba(255, 255, 255, 0.4);
+}
+
+.vscode-dark.showEditorSelection .code-line:hover:before {
+	border-left: 3px solid rgba(255, 255, 255, 0.60);
+}
+
+.vscode-dark.showEditorSelection .code-line .code-line:hover:before {
+	border-left: none;
+}
+
+.vscode-high-contrast.showEditorSelection .code-active-line:before {
+	border-left: 3px solid rgba(255, 160, 0, 0.7);
+}
+
+.vscode-high-contrast.showEditorSelection .code-line:hover:before {
+	border-left: 3px solid rgba(255, 160, 0, 1);
+}
+
+.vscode-high-contrast.showEditorSelection .code-line .code-line:hover:before {
+	border-left: none;
+}
+
+img {
+	max-width: 100%;
+	max-height: 100%;
+}
+
+a {
+	text-decoration: none;
+}
+
+a:hover {
+	text-decoration: underline;
+}
+
+a:focus,
+input:focus,
+select:focus,
+textarea:focus {
+	outline: 1px solid -webkit-focus-ring-color;
+	outline-offset: -1px;
+}
+
+hr {
+	border: 0;
+	height: 2px;
+	border-bottom: 2px solid;
+}
+
+h1 {
+	padding-bottom: 0.3em;
+	line-height: 1.2;
+	border-bottom-width: 1px;
+	border-bottom-style: solid;
+}
+
+h1, h2, h3 {
+	font-weight: normal;
+}
+
+table {
+	border-collapse: collapse;
+}
+
+table > thead > tr > th {
+	text-align: left;
+	border-bottom: 1px solid;
+}
+
+table > thead > tr > th,
+table > thead > tr > td,
+table > tbody > tr > th,
+table > tbody > tr > td {
+	padding: 5px 10px;
+}
+
+table > tbody > tr + tr > td {
+	border-top: 1px solid;
+}
+
+blockquote {
+	margin: 0 7px 0 5px;
+	padding: 0 16px 0 10px;
+	border-left-width: 5px;
+	border-left-style: solid;
+}
+
+code {
+	font-family: Menlo, Monaco, Consolas, "Droid Sans Mono", "Courier New", monospace, "Droid Sans Fallback";
+	font-size: 1em;
+	line-height: 1.357em;
+}
+
+body.wordWrap pre {
+	white-space: pre-wrap;
+}
+
+pre:not(.hljs),
+pre.hljs code > div {
+	padding: 16px;
+	border-radius: 3px;
+	overflow: auto;
+}
+
+pre code {
+	color: var(--vscode-editor-foreground);
+	tab-size: 4;
+}
+
+/** Theming */
+
+.vscode-light pre {
+	background-color: rgba(220, 220, 220, 0.4);
+}
+
+.vscode-dark pre {
+	background-color: rgba(10, 10, 10, 0.4);
+}
+
+.vscode-high-contrast pre {
+	background-color: rgb(0, 0, 0);
+}
+
+.vscode-high-contrast h1 {
+	border-color: rgb(0, 0, 0);
+}
+
+.vscode-light table > thead > tr > th {
+	border-color: rgba(0, 0, 0, 0.69);
+}
+
+.vscode-dark table > thead > tr > th {
+	border-color: rgba(255, 255, 255, 0.69);
+}
+
+.vscode-light h1,
+.vscode-light hr,
+.vscode-light table > tbody > tr + tr > td {
+	border-color: rgba(0, 0, 0, 0.18);
+}
+
+.vscode-dark h1,
+.vscode-dark hr,
+.vscode-dark table > tbody > tr + tr > td {
+	border-color: rgba(255, 255, 255, 0.18);
+}
+
+</style>
+
+<style>
+/* Tomorrow Theme */
+/* http://jmblog.github.com/color-themes-for-google-code-highlightjs */
+/* Original theme - https://github.com/chriskempson/tomorrow-theme */
+
+/* Tomorrow Comment */
+.hljs-comment,
+.hljs-quote {
+	color: #8e908c;
+}
+
+/* Tomorrow Red */
+.hljs-variable,
+.hljs-template-variable,
+.hljs-tag,
+.hljs-name,
+.hljs-selector-id,
+.hljs-selector-class,
+.hljs-regexp,
+.hljs-deletion {
+	color: #c82829;
+}
+
+/* Tomorrow Orange */
+.hljs-number,
+.hljs-built_in,
+.hljs-builtin-name,
+.hljs-literal,
+.hljs-type,
+.hljs-params,
+.hljs-meta,
+.hljs-link {
+	color: #f5871f;
+}
+
+/* Tomorrow Yellow */
+.hljs-attribute {
+	color: #eab700;
+}
+
+/* Tomorrow Green */
+.hljs-string,
+.hljs-symbol,
+.hljs-bullet,
+.hljs-addition {
+	color: #718c00;
+}
+
+/* Tomorrow Blue */
+.hljs-title,
+.hljs-section {
+	color: #4271ae;
+}
+
+/* Tomorrow Purple */
+.hljs-keyword,
+.hljs-selector-tag {
+	color: #8959a8;
+}
+
+.hljs {
+	display: block;
+	overflow-x: auto;
+	color: #4d4d4c;
+	padding: 0.5em;
+}
+
+.hljs-emphasis {
+	font-style: italic;
+}
+
+.hljs-strong {
+	font-weight: bold;
+}
+</style>
+
+<style>
+/*
+ * Markdown PDF CSS
+ */
+
+ body {
+	font-family: -apple-system, BlinkMacSystemFont, "Segoe WPC", "Segoe UI", "Ubuntu", "Droid Sans", sans-serif, "Meiryo";
+	padding: 0 12px;
+}
+
+pre {
+	background-color: #f8f8f8;
+	border: 1px solid #cccccc;
+	border-radius: 3px;
+	overflow-x: auto;
+	white-space: pre-wrap;
+	overflow-wrap: break-word;
+}
+
+pre:not(.hljs) {
+	padding: 23px;
+	line-height: 19px;
+}
+
+blockquote {
+	background: rgba(127, 127, 127, 0.1);
+	border-color: rgba(0, 122, 204, 0.5);
+}
+
+.emoji {
+	height: 1.4em;
+}
+
+code {
+	font-size: 14px;
+	line-height: 19px;
+}
+
+/* for inline code */
+:not(pre):not(.hljs) > code {
+	color: #C9AE75; /* Change the old color so it seems less like an error */
+	font-size: inherit;
+}
+
+/* Page Break : use <div class="page"/> to insert page break
+-------------------------------------------------------- */
+.page {
+	page-break-after: always;
+}
+
+</style>
+
+<script src="https://unpkg.com/mermaid/dist/mermaid.min.js"></script>
+</head>
+<body>
+  <script>
+    mermaid.initialize({
+      startOnLoad: true,
+      theme: document.body.classList.contains('vscode-dark') || document.body.classList.contains('vscode-high-contrast')
+          ? 'dark'
+          : 'default'
+    });
+  </script>
+<h1 id="eap-architecture-specification-and-prototype">EAP: Architecture Specification and Prototype</h1>
+<blockquote>
+<p>Project vision.</p>
+</blockquote>
+<h2 id="a7-web-resources-specification">A7: Web Resources Specification</h2>
+<blockquote>
+<p>Brief presentation of the artefact's goals.</p>
+</blockquote>
+<h3 id="1-overview">1. Overview</h3>
+<blockquote>
+<p>Identify and overview the modules that will be part of the application.</p>
+</blockquote>
+<table>
+<thead>
+<tr>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>M01: Authentication and Profile</td>
+<td>Web Resources associated with user authentication and profile. This module includes feature like sign-up, sign-in, view and edit profile and credential recovery.</td>
+</tr>
+<tr>
+<td>M02: Events</td>
+<td>Web resources is associated with the events. Feature includes: search, filter, create and delete events. Also includes, operations on comments and polls.</td>
+</tr>
+<tr>
+<td>M03: Users</td>
+<td>Web resources associated with users. Include features like invite users to own events and view other users profiles.</td>
+</tr>
+<tr>
+<td>M04: Administration</td>
+<td>Web resources associated with the administrators. Include the following features: view, ban and remove events and users.</td>
+</tr>
+<tr>
+<td>M05: Static Pages</td>
+<td>Web resources associated with static pages.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="2-permissions">2. Permissions</h3>
+<blockquote>
+<p>Define the permissions used by each module, necessary to access its data and features.</p>
+</blockquote>
+<table>
+<thead>
+<tr>
+<th></th>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>PUB</td>
+<td>Public</td>
+<td>Users without priviliges.</td>
+</tr>
+<tr>
+<td>USR</td>
+<td>User</td>
+<td>Authenticated users</td>
+</tr>
+<tr>
+<td>OWN</td>
+<td>Owner</td>
+<td>User that are owners of the information (e.g. own profile, own items).</td>
+</tr>
+<tr>
+<td>ADM</td>
+<td>Administrator</td>
+<td>System administrators.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="3-openapi-specification">3. OpenAPI Specification</h3>
+<p>OpenAPI specification in YAML format to describe the web application's web resources.</p>
+<p>Link to the <a href="https://git.fe.up.pt/lbaw/lbaw2223/lbaw2224/-/tree/main/docs"><code>a7_openapi.yaml</code></a> file in the group's repository.</p>
+<pre class="hljs"><code><div><span class="hljs-attr">openapi:</span> <span class="hljs-string">'3.0.2'</span>
+<span class="hljs-attr">info:</span>
+  <span class="hljs-attr">title:</span> <span class="hljs-string">LBAW</span> <span class="hljs-string">Eventeur</span> <span class="hljs-string">Web</span> <span class="hljs-string">API</span>
+  <span class="hljs-attr">version:</span> <span class="hljs-string">'1.0'</span>
+  <span class="hljs-attr">description:</span> <span class="hljs-string">'Web Resources Specification (A7) Eventeur'</span>
+
+<span class="hljs-attr">servers:</span>
+  <span class="hljs-bullet">-</span> <span class="hljs-attr">url:</span> <span class="hljs-string">https://api.server.test/v1</span>
+    <span class="hljs-attr">description:</span> <span class="hljs-string">Production</span> <span class="hljs-string">server</span>
+
+<span class="hljs-attr">tags:</span>
+  <span class="hljs-bullet">-</span> <span class="hljs-attr">name:</span> <span class="hljs-string">'M01: Authentication and Profile'</span>
+  <span class="hljs-bullet">-</span> <span class="hljs-attr">name:</span> <span class="hljs-string">'M02: Events'</span>
+  <span class="hljs-bullet">-</span> <span class="hljs-attr">name:</span> <span class="hljs-string">'M03: Users'</span>
+  <span class="hljs-bullet">-</span> <span class="hljs-attr">name:</span> <span class="hljs-string">'M04: Administration'</span>
+  <span class="hljs-bullet">-</span> <span class="hljs-attr">name:</span> <span class="hljs-string">"M05: Static Pages"</span>
+  
+<span class="hljs-attr">paths:</span>
+
+  <span class="hljs-comment"># M01: Authentication and Profile</span>
+
+  <span class="hljs-string">/login:</span>
+    <span class="hljs-attr">get:</span>
+     <span class="hljs-attr">operationId:</span> <span class="hljs-string">R101</span>
+     <span class="hljs-attr">summary:</span> <span class="hljs-string">'R101: Login Form'</span>
+     <span class="hljs-attr">description:</span> <span class="hljs-string">'Provide login form. Access: PUB'</span>
+     <span class="hljs-attr">tags:</span>
+       <span class="hljs-bullet">-</span> <span class="hljs-string">'M01: Authentication and Profile'</span>
+     <span class="hljs-attr">responses:</span>
+       <span class="hljs-attr">'200':</span>
+         <span class="hljs-attr">description:</span> <span class="hljs-string">'Ok. Show [UI11: Sign in](https://git.fe.up.pt/lbaw/lbaw2223/lbaw2224/-/wikis/uploads/5b9a4b8a8a29cd50714517b2f9fb3f8e/login.png)'</span>
+
+    <span class="hljs-attr">post:</span>
+      <span class="hljs-attr">operationId:</span> <span class="hljs-string">R102</span>
+      <span class="hljs-attr">summary:</span> <span class="hljs-string">'R102: Login Action'</span>
+      <span class="hljs-attr">description:</span> <span class="hljs-string">'Processes the login form submission. Access: PUB'</span>
+      <span class="hljs-attr">tags:</span>
+        <span class="hljs-bullet">-</span> <span class="hljs-string">'M01: Authentication and Profile'</span>
+      
+      <span class="hljs-attr">requestBody:</span>
+       <span class="hljs-attr">required:</span> <span class="hljs-literal">true</span>
+       <span class="hljs-attr">content:</span>
+         <span class="hljs-attr">application/x-www-form-urlencoded:</span>
+           <span class="hljs-attr">schema:</span>
+             <span class="hljs-attr">type:</span> <span class="hljs-string">object</span>
+             <span class="hljs-attr">properties:</span>
+               <span class="hljs-attr">username:</span>          
+                 <span class="hljs-attr">type:</span> <span class="hljs-string">string</span>
+               <span class="hljs-attr">password:</span>    
+                 <span class="hljs-attr">type:</span> <span class="hljs-string">string</span>
+             <span class="hljs-attr">required:</span>
+                  <span class="hljs-bullet">-</span> <span class="hljs-string">username</span>
+                  <span class="hljs-bullet">-</span> <span class="hljs-string">password</span>
+      <span class="hljs-attr">responses:</span>
+        <span class="hljs-attr">'302':</span>
+          <span class="hljs-attr">description:</span> <span class="hljs-string">'Redirect after processing the login credentials.'</span>
+          <span class="hljs-attr">headers:</span>
+            <span class="hljs-attr">Location:</span>
+              <span class="hljs-attr">schema:</span>
+                <span class="hljs-attr">type:</span> <span class="hljs-string">string</span>
+              <span class="hljs-attr">examples:</span>
+                <span class="hljs-attr">302Success:</span>
+                  <span class="hljs-attr">description:</span> <span class="hljs-string">'Successful authentication. Redirect to [UI02: Homepage Authenticated user](https://git.fe.up.pt/lbaw/lbaw2223/lbaw2224/-/wikis/uploads/8d65ae9b518826f462eabc60eeec63a2/homepage_auth.png).'</span>
+                  <span class="hljs-attr">value:</span> <span class="hljs-string">'/users/{id}'</span>
+                <span class="hljs-attr">302Error:</span>
+                  <span class="hljs-attr">description:</span> <span class="hljs-string">'Failed authentication. Redirect to [UI11: Sign in](https://git.fe.up.pt/lbaw/lbaw2223/lbaw2224/-/wikis/uploads/5b9a4b8a8a29cd50714517b2f9fb3f8e/login.png).'</span>
+                  <span class="hljs-attr">value:</span> <span class="hljs-string">'/login'</span>
+
+  <span class="hljs-string">/logout:</span>
+   <span class="hljs-attr">post:</span>
+     <span class="hljs-attr">operationId:</span> <span class="hljs-string">R103</span>
+     <span class="hljs-attr">summary:</span> <span class="hljs-string">'R103: Logout Action'</span>
+     <span class="hljs-attr">description:</span> <span class="hljs-string">'Logout the current authenticated user. Access: USR, ADM'</span>
+     <span class="hljs-attr">tags:</span>
+       <span class="hljs-bullet">-</span> <span class="hljs-string">'M01: Authentication and Profile'</span>
+     <span class="hljs-attr">responses:</span>
+       <span class="hljs-attr">'302':</span>
+         <span class="hljs-attr">description:</span> <span class="hljs-string">'Redirect after processing logout.'</span>
+         <span class="hljs-attr">headers:</span>
+           <span class="hljs-attr">Location:</span>
+             <span class="hljs-attr">schema:</span>
+               <span class="hljs-attr">type:</span> <span class="hljs-string">string</span>
+             <span class="hljs-attr">examples:</span>
+               <span class="hljs-attr">302Success:</span>
+                 <span class="hljs-attr">description:</span> <span class="hljs-string">'Successful logout. Redirect to[UI11: Sign in](https://git.fe.up.pt/lbaw/lbaw2223/lbaw2224/-/wikis/uploads/5b9a4b8a8a29cd50714517b2f9fb3f8e/login.png).'</span>
+                 <span class="hljs-attr">value:</span> <span class="hljs-string">'/login'</span>     
+
+  <span class="hljs-string">/register:</span>
+    <span class="hljs-attr">get:</span>
+      <span class="hljs-attr">operationId:</span> <span class="hljs-string">R104</span>
+      <span class="hljs-attr">summary:</span> <span class="hljs-string">'R104: Register Form'</span>
+      <span class="hljs-attr">description:</span> <span class="hljs-string">'Provide new user registration form. Access: PUB'</span>
+      <span class="hljs-attr">tags:</span>
+        <span class="hljs-bullet">-</span> <span class="hljs-string">'M01: Authentication and Profile'</span>
+      <span class="hljs-attr">responses:</span>
+        <span class="hljs-attr">'200':</span>
+          <span class="hljs-attr">description:</span> <span class="hljs-string">'Ok. Show [UI12: Sign up](https://git.fe.up.pt/lbaw/lbaw2223/lbaw2224/-/wikis/uploads/2da94ebbbad5e5d11b72c8c81366eee2/signup.png).'</span>
+
+    <span class="hljs-attr">post:</span>
+      <span class="hljs-attr">operationId:</span> <span class="hljs-string">R105</span>
+      <span class="hljs-attr">summary:</span> <span class="hljs-string">'R105: Register Action'</span>
+      <span class="hljs-attr">description:</span> <span class="hljs-string">'Processes the new user registration form submission. Access: PUB'</span>
+      <span class="hljs-attr">tags:</span>
+       <span class="hljs-bullet">-</span> <span class="hljs-string">'M01: Authentication and Profile'</span>
+    
+      <span class="hljs-attr">requestBody:</span>
+        <span class="hljs-attr">required:</span> <span class="hljs-literal">true</span>
+        <span class="hljs-attr">content:</span>
+          <span class="hljs-attr">application/x-www-form-urlencoded:</span>
+            <span class="hljs-attr">schema:</span>
+              <span class="hljs-attr">type:</span> <span class="hljs-string">object</span>
+              <span class="hljs-attr">properties:</span>
+                <span class="hljs-attr">name:</span>
+                  <span class="hljs-attr">type:</span> <span class="hljs-string">string</span>
+                <span class="hljs-attr">email:</span>
+                  <span class="hljs-attr">type:</span> <span class="hljs-string">string</span>
+                <span class="hljs-attr">password:</span> 
+                  <span class="hljs-attr">type:</span> <span class="hljs-string">string</span>
+                <span class="hljs-attr">age:</span>
+                  <span class="hljs-attr">type:</span> <span class="hljs-string">integer</span>
+              <span class="hljs-attr">required:</span>
+                <span class="hljs-bullet">-</span> <span class="hljs-string">name</span>
+                <span class="hljs-bullet">-</span> <span class="hljs-string">email</span>
+                <span class="hljs-bullet">-</span> <span class="hljs-string">password</span>
+                <span class="hljs-bullet">-</span> <span class="hljs-string">age</span>
+      
+      <span class="hljs-attr">responses:</span>
+       <span class="hljs-attr">'302':</span>
+         <span class="hljs-attr">description:</span> <span class="hljs-string">'Redirect after processing the new user information.'</span>
+         <span class="hljs-attr">headers:</span>
+           <span class="hljs-attr">Location:</span>
+             <span class="hljs-attr">schema:</span>
+               <span class="hljs-attr">type:</span> <span class="hljs-string">string</span>
+             <span class="hljs-attr">examples:</span>
+               <span class="hljs-attr">302Success:</span>
+                 <span class="hljs-attr">description:</span> <span class="hljs-string">'Successful authentication. Redirect to [UI31: User Profile](https://git.fe.up.pt/lbaw/lbaw2223/lbaw2224/-/wikis/uploads/ce8004f0e65cfe58c0246c864cb66ecf/profile.png).'</span>
+                 <span class="hljs-attr">value:</span> <span class="hljs-string">'/users/{id}'</span>
+               <span class="hljs-attr">302Failure:</span>
+                 <span class="hljs-attr">description:</span> <span class="hljs-string">'Failed authentication. Redirect to [UI11: Sign in](https://git.fe.up.pt/lbaw/lbaw2223/lbaw2224/-/wikis/uploads/5b9a4b8a8a29cd50714517b2f9fb3f8e/login.png).'</span>
+                 <span class="hljs-attr">value:</span> <span class="hljs-string">'/register'</span>
+
+  
+  <span class="hljs-string">/profile/{id}:</span>
+    <span class="hljs-attr">get:</span>
+      <span class="hljs-attr">operationId:</span> <span class="hljs-string">R106</span>
+      <span class="hljs-attr">summary:</span> <span class="hljs-string">'R106: View user profile'</span>
+      <span class="hljs-attr">description:</span> <span class="hljs-string">'Show the individual user profile. Access: USR'</span>
+      <span class="hljs-attr">tags:</span>
+        <span class="hljs-bullet">-</span> <span class="hljs-string">'M01: Authentication and Profile'</span>
+
+      <span class="hljs-attr">parameters:</span>
+        <span class="hljs-bullet">-</span> <span class="hljs-attr">in:</span> <span class="hljs-string">path</span>
+          <span class="hljs-attr">name:</span> <span class="hljs-string">id</span>
+          <span class="hljs-attr">schema:</span>
+            <span class="hljs-attr">type:</span> <span class="hljs-string">integer</span>
+          <span class="hljs-attr">required:</span> <span class="hljs-literal">true</span>
+
+      <span class="hljs-attr">responses:</span>
+        <span class="hljs-attr">'200':</span>
+          <span class="hljs-attr">description:</span> <span class="hljs-string">'Ok. Show [UI31: User Profile](https://git.fe.up.pt/lbaw/lbaw2223/lbaw2224/-/wikis/uploads/ce8004f0e65cfe58c0246c864cb66ecf/profile.png)'</span>
+
+
+  <span class="hljs-string">/profile/{id}/edit:</span>
+    <span class="hljs-attr">get:</span>
+      <span class="hljs-attr">operationId:</span> <span class="hljs-string">R107</span>
+      <span class="hljs-attr">summary:</span> <span class="hljs-string">"R107: Edit user profile"</span>
+      <span class="hljs-attr">description:</span> <span class="hljs-string">"Provide a form with the user's data to be edited. Access: USR"</span>
+      <span class="hljs-attr">tags:</span>
+        <span class="hljs-bullet">-</span> <span class="hljs-string">"M01: Authentication and Profile"</span>
+      <span class="hljs-attr">responses:</span>
+        <span class="hljs-attr">"200":</span>
+          <span class="hljs-attr">description:</span> <span class="hljs-string">"Ok. Redirect to [UI32: User Settings Profile](https://git.fe.up.pt/lbaw/lbaw2223/lbaw2224/-/wikis/uploads/90a1077b0d62a7ed3dc6e3448dff3a3f/setprof.png)."</span>
+    
+    <span class="hljs-attr">post:</span>
+        <span class="hljs-attr">operationId:</span> <span class="hljs-string">R108</span>
+        <span class="hljs-attr">summary:</span> <span class="hljs-string">"R108: Edit user profile"</span>
+        <span class="hljs-attr">description:</span> <span class="hljs-string">"Processes the form information to update user information. Acess: USR"</span>
+        <span class="hljs-attr">tags:</span>
+          <span class="hljs-bullet">-</span> <span class="hljs-string">"M01: Authentication and Profile"</span>
+        <span class="hljs-attr">requestBody:</span>
+          <span class="hljs-attr">required:</span> <span class="hljs-literal">true</span>
+          <span class="hljs-attr">content:</span>
+            <span class="hljs-attr">application/x-www-form-urlencoded:</span>
+              <span class="hljs-attr">schema:</span>
+                <span class="hljs-attr">type:</span> <span class="hljs-string">object</span>
+                <span class="hljs-attr">properties:</span>
+                  <span class="hljs-attr">name:</span>
+                    <span class="hljs-attr">type:</span> <span class="hljs-string">string</span>
+                  <span class="hljs-attr">username:</span>
+                    <span class="hljs-attr">type:</span> <span class="hljs-string">string</span>
+                  <span class="hljs-attr">email:</span>
+                    <span class="hljs-attr">type:</span> <span class="hljs-string">string</span>
+                    <span class="hljs-attr">format:</span> <span class="hljs-string">email</span>
+                  <span class="hljs-attr">image:</span>
+                    <span class="hljs-attr">type:</span> <span class="hljs-string">string</span>
+                    <span class="hljs-attr">format:</span> <span class="hljs-string">binary</span>
+                  <span class="hljs-attr">age:</span>
+                    <span class="hljs-attr">type:</span> <span class="hljs-string">integer</span>
+        <span class="hljs-attr">responses:</span>
+          <span class="hljs-attr">"302":</span>
+            <span class="hljs-attr">description:</span> <span class="hljs-string">'Redirect after processing new account settings.'</span>
+            <span class="hljs-attr">headers:</span>
+              <span class="hljs-attr">Location:</span>
+                <span class="hljs-attr">schema:</span>
+                  <span class="hljs-attr">type:</span> <span class="hljs-string">string</span>
+                <span class="hljs-attr">examples:</span>
+                  <span class="hljs-attr">302Success:</span>
+                    <span class="hljs-attr">description:</span> <span class="hljs-string">"Account settings saved. Redirect to [UI31: User Profile](https://git.fe.up.pt/lbaw/lbaw2223/lbaw2224/-/wikis/uploads/ce8004f0e65cfe58c0246c864cb66ecf/profile.png)."</span>
+                    <span class="hljs-attr">value:</span> <span class="hljs-string">"/profile/{id}"</span>
+                  <span class="hljs-attr">302Failure:</span>
+                    <span class="hljs-attr">description:</span> <span class="hljs-string">"Couldn't save settings. Redirect to [UI32: User Settings Profile](https://git.fe.up.pt/lbaw/lbaw2223/lbaw2224/-/wikis/uploads/90a1077b0d62a7ed3dc6e3448dff3a3f/setprof.png)."</span>
+                    <span class="hljs-attr">value:</span> <span class="hljs-string">"/profile/profile_settings"</span>
+
+  <span class="hljs-string">/profile/{id}/{invite_id}/accept_invitation:</span>
+    <span class="hljs-attr">get:</span>
+      <span class="hljs-attr">operationId:</span> <span class="hljs-string">R109</span>
+      <span class="hljs-attr">summary:</span> <span class="hljs-string">"R109: Accept Invitation."</span>
+      <span class="hljs-attr">description:</span> <span class="hljs-string">"Accept invitation sent by an event manager."</span>
+      <span class="hljs-attr">tags:</span>
+        <span class="hljs-bullet">-</span> <span class="hljs-string">'M01: Authentication and Profile'</span>
+      <span class="hljs-attr">responses:</span>
+        <span class="hljs-attr">"200":</span>
+          <span class="hljs-attr">description:</span> <span class="hljs-string">"Ok. Show [UI31: User Profile](https://git.fe.up.pt/lbaw/lbaw2223/lbaw2224/-/wikis/uploads/ce8004f0e65cfe58c0246c864cb66ecf/profile.png)."</span>
+  
+  
+  <span class="hljs-string">/profile/{id}/{invite_id}/ignore_invitation:</span>
+    <span class="hljs-attr">get:</span>
+      <span class="hljs-attr">operationId:</span> <span class="hljs-string">R110</span>
+      <span class="hljs-attr">summary:</span> <span class="hljs-string">"R110: Ignore Invitation."</span>
+      <span class="hljs-attr">description:</span> <span class="hljs-string">"Ignore invitation sent by an event manager."</span>
+      <span class="hljs-attr">tags:</span>
+        <span class="hljs-bullet">-</span> <span class="hljs-string">'M01: Authentication and Profile'</span>
+      <span class="hljs-attr">responses:</span>
+        <span class="hljs-attr">"200":</span>
+          <span class="hljs-attr">description:</span> <span class="hljs-string">"Ok. Show [UI31: User Profile](https://git.fe.up.pt/lbaw/lbaw2223/lbaw2224/-/wikis/uploads/ce8004f0e65cfe58c0246c864cb66ecf/profile.png)."</span>
+
+  <span class="hljs-comment"># M02: Events</span>
+  
+  <span class="hljs-string">/:</span>
+    <span class="hljs-attr">get:</span>
+      <span class="hljs-attr">operationId:</span> <span class="hljs-string">R201</span>
+      <span class="hljs-attr">summary:</span> <span class="hljs-string">"R201: View events in homepage."</span>
+      <span class="hljs-attr">description:</span> <span class="hljs-string">"Get events display on the homepage. Acess: PUB."</span>
+      <span class="hljs-attr">tags:</span>
+        <span class="hljs-bullet">-</span> <span class="hljs-string">"M02: Events."</span>
+      <span class="hljs-attr">responses:</span>
+        <span class="hljs-attr">"200":</span>
+          <span class="hljs-attr">description:</span> <span class="hljs-string">"Ok. Show homepage with events."</span>
+  
+  <span class="hljs-string">/event/{id}:</span>
+    <span class="hljs-attr">get:</span>
+      <span class="hljs-attr">operationId:</span> <span class="hljs-string">R202</span>
+      <span class="hljs-attr">summary:</span> <span class="hljs-string">"R202: View event."</span>
+      <span class="hljs-attr">description:</span> <span class="hljs-string">"Get the page of an event. Acess: PUB."</span>
+      <span class="hljs-attr">tags:</span>
+        <span class="hljs-bullet">-</span> <span class="hljs-string">"M02: Events."</span>
+      <span class="hljs-attr">responses:</span>
+        <span class="hljs-attr">"200":</span>
+          <span class="hljs-attr">description:</span> <span class="hljs-string">"Ok. Show [UI21: Event](https://git.fe.up.pt/lbaw/lbaw2223/lbaw2224/-/wikis/uploads/87338724ad3f9faaa79c7cdadc14df96/event.png)."</span>
+
+  <span class="hljs-string">/search:</span>
+    <span class="hljs-attr">get:</span>
+      <span class="hljs-attr">operationId:</span> <span class="hljs-string">R203</span>
+      <span class="hljs-attr">summary:</span> <span class="hljs-string">"R203: Search events."</span>
+      <span class="hljs-attr">description:</span> <span class="hljs-string">"Searches for events using keywords and filters. Acess: PUB."</span>
+      <span class="hljs-attr">tags:</span>
+        <span class="hljs-bullet">-</span> <span class="hljs-string">"M02: Events."</span>
+ 
+      <span class="hljs-attr">parameters:</span>
+        <span class="hljs-bullet">-</span> <span class="hljs-attr">in:</span> <span class="hljs-string">query</span>
+          <span class="hljs-attr">name:</span> <span class="hljs-string">keyword</span>
+          <span class="hljs-attr">description:</span> <span class="hljs-string">"String to user for full-text search."</span>
+          <span class="hljs-attr">schema:</span>
+            <span class="hljs-attr">type:</span> <span class="hljs-string">string</span>
+          <span class="hljs-attr">required:</span> <span class="hljs-literal">false</span>
+        <span class="hljs-bullet">-</span> <span class="hljs-attr">in:</span> <span class="hljs-string">query</span>
+          <span class="hljs-attr">name:</span> <span class="hljs-string">tags</span>
+          <span class="hljs-attr">description:</span> <span class="hljs-string">"Tags to serach for"</span>
+          <span class="hljs-attr">schema:</span> 
+            <span class="hljs-attr">type:</span> <span class="hljs-string">string</span>
+          <span class="hljs-attr">required:</span> <span class="hljs-literal">false</span>
+      
+      <span class="hljs-attr">responses:</span>
+        <span class="hljs-attr">"200":</span>
+          <span class="hljs-attr">description:</span> <span class="hljs-string">"Success"</span>
+          <span class="hljs-attr">content:</span>
+            <span class="hljs-attr">application/json:</span>
+              <span class="hljs-attr">schema:</span>
+                <span class="hljs-attr">type:</span> <span class="hljs-string">array</span>
+                <span class="hljs-attr">items:</span> 
+                  <span class="hljs-attr">type:</span> <span class="hljs-string">object</span>
+                <span class="hljs-attr">properties:</span>
+                  <span class="hljs-attr">id:</span>
+                    <span class="hljs-attr">type:</span> <span class="hljs-string">integer</span>
+                  <span class="hljs-attr">name:</span>
+                    <span class="hljs-attr">type:</span> <span class="hljs-string">string</span>
+                  <span class="hljs-attr">start_date:</span>
+                    <span class="hljs-attr">type:</span> <span class="hljs-string">string</span>
+                    <span class="hljs-attr">format:</span> <span class="hljs-string">date</span>
+                  <span class="hljs-attr">end_date:</span>
+                    <span class="hljs-attr">type:</span> <span class="hljs-string">string</span>
+                    <span class="hljs-attr">format:</span> <span class="hljs-string">date</span>
+                  <span class="hljs-attr">num_tickets:</span>
+                    <span class="hljs-attr">type:</span> <span class="hljs-string">integer</span>
+                  <span class="hljs-attr">description:</span>
+                    <span class="hljs-attr">type:</span> <span class="hljs-string">string</span>
+                  <span class="hljs-attr">privacy:</span>
+                    <span class="hljs-attr">type:</span> <span class="hljs-string">string</span>
+                    <span class="hljs-attr">enum:</span>
+                      <span class="hljs-bullet">-</span> <span class="hljs-string">public</span>
+                      <span class="hljs-bullet">-</span> <span class="hljs-string">private</span>
+
+  <span class="hljs-string">/api/vote:</span>
+    <span class="hljs-attr">post:</span>
+      <span class="hljs-attr">operationId:</span> <span class="hljs-string">R204</span>
+      <span class="hljs-attr">summary:</span> <span class="hljs-string">"R204: Vote for an event that you have access. Access USR."</span>
+      <span class="hljs-attr">description:</span> <span class="hljs-string">"Upvote an event."</span>
+      <span class="hljs-attr">tags:</span>
+        <span class="hljs-bullet">-</span> <span class="hljs-string">"M02: Events."</span>
+      <span class="hljs-attr">parameters:</span>
+        <span class="hljs-bullet">-</span> <span class="hljs-attr">in:</span> <span class="hljs-string">path</span>
+          <span class="hljs-attr">name:</span> <span class="hljs-string">id</span>
+          <span class="hljs-attr">schema:</span>
+            <span class="hljs-attr">type:</span> <span class="hljs-string">integer</span>
+          <span class="hljs-attr">required:</span> <span class="hljs-literal">true</span>
+
+      <span class="hljs-attr">responses:</span>
+        <span class="hljs-attr">'200':</span>
+          <span class="hljs-attr">description:</span> <span class="hljs-string">OK</span>
+        <span class="hljs-attr">default:</span>
+          <span class="hljs-attr">description:</span> <span class="hljs-string">Unexpected</span> <span class="hljs-string">error</span>
+
+
+  <span class="hljs-string">/event/{id}/delete_event:</span>
+    <span class="hljs-attr">post:</span>
+      <span class="hljs-attr">operationId:</span> <span class="hljs-string">R205</span>
+      <span class="hljs-attr">summary:</span> <span class="hljs-string">"R205: Cancel an event."</span>
+      <span class="hljs-attr">description:</span> <span class="hljs-string">"Set event as cancel and delete it. Access OWR."</span>
+      <span class="hljs-attr">tags:</span>
+        <span class="hljs-bullet">-</span> <span class="hljs-string">"M02: Events"</span>
+      <span class="hljs-attr">responses:</span>
+        <span class="hljs-attr">"302":</span>
+          <span class="hljs-attr">description:</span> <span class="hljs-string">"Redirect after deltetion of event."</span>
+          <span class="hljs-attr">headers:</span>
+            <span class="hljs-attr">Location:</span>
+              <span class="hljs-attr">schema:</span>
+                <span class="hljs-attr">type:</span> <span class="hljs-string">string</span>
+              <span class="hljs-attr">examples:</span>
+                <span class="hljs-attr">302Success:</span>
+                  <span class="hljs-attr">description:</span> <span class="hljs-string">"Event deleted with success. Redirect to [UI22: Create Event](https://git.fe.up.pt/lbaw/lbaw2223/lbaw2224/-/wikis/uploads/ad6bfb93c25979ce4271c6f0577b215c/createvent.png)."</span>
+                  <span class="hljs-attr">value:</span> <span class="hljs-string">"/profile/{id}/created_events"</span>
+                <span class="hljs-attr">302Failure:</span>
+                  <span class="hljs-attr">description:</span> <span class="hljs-string">"Couldn't delete the event. Redirect to [UI21: Event](https://git.fe.up.pt/lbaw/lbaw2223/lbaw2224/-/wikis/uploads/87338724ad3f9faaa79c7cdadc14df96/event.png)."</span>
+                  <span class="hljs-attr">value:</span> <span class="hljs-string">"/event/{id}"</span>
+
+
+  <span class="hljs-string">/event/{id}/event_settings:</span>
+    <span class="hljs-attr">get:</span>
+     <span class="hljs-attr">operationId:</span> <span class="hljs-string">R206</span>
+     <span class="hljs-attr">summary:</span> <span class="hljs-string">'R206: Edit Event Form'</span>
+     <span class="hljs-attr">description:</span> <span class="hljs-string">'Provide a form to edit the event. Access: OWR'</span>
+     <span class="hljs-attr">tags:</span>
+       <span class="hljs-bullet">-</span> <span class="hljs-string">"M02: Events"</span>
+     <span class="hljs-attr">responses:</span>
+       <span class="hljs-attr">'200':</span>
+         <span class="hljs-attr">description:</span> <span class="hljs-string">'Ok. Show edit event form.'</span>
+    
+    <span class="hljs-attr">post:</span>
+      <span class="hljs-attr">operationId:</span> <span class="hljs-string">R207</span>
+      <span class="hljs-attr">summary:</span> <span class="hljs-string">"R207: Edit Event Action"</span>
+      <span class="hljs-attr">description:</span> <span class="hljs-string">"Process information give to change information about the event. Access OWR"</span>
+      <span class="hljs-attr">tags:</span>
+        <span class="hljs-bullet">-</span> <span class="hljs-string">"M02: Events"</span>
+      <span class="hljs-attr">requestBody:</span>
+        <span class="hljs-attr">required:</span> <span class="hljs-literal">true</span>
+        <span class="hljs-attr">content:</span>
+          <span class="hljs-attr">application/x-www-form-urlencoded:</span>
+            <span class="hljs-attr">schema:</span>
+              <span class="hljs-attr">type:</span> <span class="hljs-string">object</span>
+              <span class="hljs-attr">properties:</span>
+                <span class="hljs-attr">title:</span>
+                  <span class="hljs-attr">type:</span> <span class="hljs-string">string</span>
+                <span class="hljs-attr">summary:</span>
+                  <span class="hljs-attr">type:</span> <span class="hljs-string">string</span>
+                <span class="hljs-attr">tags:</span>
+                  <span class="hljs-attr">type:</span> <span class="hljs-string">array</span>
+                <span class="hljs-attr">description:</span>
+                  <span class="hljs-attr">type:</span> <span class="hljs-string">string</span>
+
+      <span class="hljs-attr">responses:</span>
+        <span class="hljs-attr">"302":</span>
+          <span class="hljs-attr">description:</span> <span class="hljs-string">"Redirect after edition."</span>
+          <span class="hljs-attr">headers:</span>
+            <span class="hljs-attr">Location:</span>
+              <span class="hljs-attr">schema:</span>
+                <span class="hljs-attr">type:</span> <span class="hljs-string">string</span>
+              <span class="hljs-attr">examples:</span>
+                <span class="hljs-attr">302Success:</span>
+                  <span class="hljs-attr">description:</span> <span class="hljs-string">"Event edited with success. Redirect [UI21: Event](https://git.fe.up.pt/lbaw/lbaw2223/lbaw2224/-/wikis/uploads/87338724ad3f9faaa79c7cdadc14df96/event.png)."</span>
+                  <span class="hljs-attr">value:</span> <span class="hljs-string">"/event/{id}"</span>
+                <span class="hljs-attr">302Failure:</span>
+                  <span class="hljs-attr">description:</span> <span class="hljs-string">"Couldn't edit the event. Redirect event edit form."</span>
+                  <span class="hljs-attr">value:</span> <span class="hljs-string">"/event/{id}/event_settings"</span>
+      
+
+  <span class="hljs-string">/event/{id}/event_participants:</span>
+    <span class="hljs-attr">get:</span>
+      <span class="hljs-attr">operationId:</span> <span class="hljs-string">R208</span>
+      <span class="hljs-attr">summary:</span> <span class="hljs-string">"R208: Manage Event Attendees"</span>
+      <span class="hljs-attr">description:</span> <span class="hljs-string">"Show the event participants of the event."</span>
+      <span class="hljs-attr">tags:</span> 
+        <span class="hljs-bullet">-</span> <span class="hljs-string">"M02: Events"</span>
+      <span class="hljs-attr">responses:</span>
+        <span class="hljs-attr">"200":</span>
+          <span class="hljs-attr">description:</span> <span class="hljs-string">"OK. Show page with event attendes."</span>
+
+
+  <span class="hljs-string">/create_event:</span>
+    <span class="hljs-attr">get:</span>
+      <span class="hljs-attr">operationId:</span> <span class="hljs-string">R209</span>
+      <span class="hljs-attr">summary:</span> <span class="hljs-string">"R209: Create event form"</span>
+      <span class="hljs-attr">description:</span> <span class="hljs-string">"Provide a create event form. Access USR."</span>
+      <span class="hljs-attr">tags:</span>
+        <span class="hljs-bullet">-</span> <span class="hljs-string">"M02: events"</span>
+      <span class="hljs-attr">responses:</span>
+        <span class="hljs-attr">"200":</span>
+          <span class="hljs-attr">description:</span> <span class="hljs-string">"OK. Show [UI22: Create Event](https://git.fe.up.pt/lbaw/lbaw2223/lbaw2224/-/wikis/uploads/ad6bfb93c25979ce4271c6f0577b215c/createvent.png)."</span>
+
+    <span class="hljs-attr">post:</span>
+      <span class="hljs-attr">operationId:</span> <span class="hljs-string">R210</span>
+      <span class="hljs-attr">summary:</span> <span class="hljs-string">"R210. Create an event."</span>
+      <span class="hljs-attr">tags:</span>
+        <span class="hljs-bullet">-</span> <span class="hljs-string">"M02: Events"</span>
+      <span class="hljs-attr">requestBody:</span>
+        <span class="hljs-attr">required:</span> <span class="hljs-literal">true</span>
+        <span class="hljs-attr">content:</span>
+          <span class="hljs-attr">application/x-www-form-urlencoded:</span>
+            <span class="hljs-attr">schema:</span>
+              <span class="hljs-attr">type:</span> <span class="hljs-string">object</span>
+              <span class="hljs-attr">properties:</span>
+                <span class="hljs-attr">name:</span>
+                  <span class="hljs-attr">type:</span> <span class="hljs-string">string</span>
+                <span class="hljs-attr">num_tickets:</span>
+                  <span class="hljs-attr">type:</span> <span class="hljs-string">integer</span>
+                <span class="hljs-attr">description:</span>
+                  <span class="hljs-attr">type:</span> <span class="hljs-string">string</span>
+                <span class="hljs-attr">start_date:</span>
+                  <span class="hljs-attr">type:</span> <span class="hljs-string">string</span>
+                  <span class="hljs-attr">format:</span> <span class="hljs-string">date</span>
+                  <span class="hljs-attr">example:</span> <span class="hljs-string">"2022-10-29"</span>
+                <span class="hljs-attr">end_date:</span>
+                  <span class="hljs-attr">type:</span> <span class="hljs-string">string</span>
+                  <span class="hljs-attr">format:</span> <span class="hljs-string">date</span>
+                  <span class="hljs-attr">example:</span> <span class="hljs-string">"2022-10-31"</span>
+                <span class="hljs-attr">privacy:</span>
+                  <span class="hljs-attr">type:</span> <span class="hljs-string">string</span>
+                  <span class="hljs-attr">enum:</span>
+                    <span class="hljs-bullet">-</span> <span class="hljs-string">public</span>
+                    <span class="hljs-bullet">-</span> <span class="hljs-string">private</span>
+              <span class="hljs-attr">required:</span>
+                <span class="hljs-bullet">-</span> <span class="hljs-string">name</span>
+                <span class="hljs-bullet">-</span> <span class="hljs-string">description</span>
+                <span class="hljs-bullet">-</span> <span class="hljs-string">start_date</span>
+                <span class="hljs-bullet">-</span> <span class="hljs-string">end_start</span>
+      
+      <span class="hljs-attr">responses:</span>
+        <span class="hljs-attr">"302":</span>
+          <span class="hljs-attr">description:</span> <span class="hljs-string">"Redirect after processing the new user information."</span>
+          <span class="hljs-attr">headers:</span>
+            <span class="hljs-attr">Location:</span>
+              <span class="hljs-attr">schema:</span>
+                <span class="hljs-attr">type:</span> <span class="hljs-string">string</span>
+              <span class="hljs-attr">example:</span>
+                <span class="hljs-attr">302Success:</span>
+                  <span class="hljs-attr">description:</span> <span class="hljs-string">"Successful event creation. Redirect to [UI31: User Profile](https://git.fe.up.pt/lbaw/lbaw2223/lbaw2224/-/wikis/uploads/ce8004f0e65cfe58c0246c864cb66ecf/profile.png)."</span>
+                  <span class="hljs-attr">value:</span> <span class="hljs-string">"/users/{id}"</span>
+                <span class="hljs-attr">302Failure:</span>
+                  <span class="hljs-attr">description:</span> <span class="hljs-string">"Event creation failed. Redirect to [UI22: Create Event](https://git.fe.up.pt/lbaw/lbaw2223/lbaw2224/-/wikis/uploads/ad6bfb93c25979ce4271c6f0577b215c/createvent.png)."</span>
+                  <span class="hljs-attr">value:</span> <span class="hljs-string">"/create_event"</span>    
+
+
+  <span class="hljs-comment"># M03: Users</span>
+
+  <span class="hljs-string">/api/invite:</span>
+    <span class="hljs-attr">post:</span>
+      <span class="hljs-attr">operationId:</span> <span class="hljs-string">R301</span>
+      <span class="hljs-attr">summary:</span> <span class="hljs-string">"R301: Invite a person."</span>
+      <span class="hljs-attr">description:</span> <span class="hljs-string">"Invite a person to participate in an event."</span>
+      <span class="hljs-attr">tags:</span>
+        <span class="hljs-bullet">-</span> <span class="hljs-string">"M03: Users"</span>
+      <span class="hljs-attr">responses:</span>
+        <span class="hljs-attr">'200':</span>
+          <span class="hljs-attr">description:</span> <span class="hljs-string">Ok</span>
+        <span class="hljs-attr">default:</span>
+          <span class="hljs-attr">description:</span> <span class="hljs-string">Unexpected</span> <span class="hljs-string">error</span>
+
+  <span class="hljs-string">/api/give_ticket:</span>
+    <span class="hljs-attr">post:</span>
+      <span class="hljs-attr">operationId:</span> <span class="hljs-string">R302</span>
+      <span class="hljs-attr">summary:</span> <span class="hljs-string">"R302: Give a ticket to a user to ba able to attend to your event."</span>
+      <span class="hljs-attr">description:</span> <span class="hljs-string">"R: Give ticket to a user."</span>
+      <span class="hljs-attr">tags:</span> 
+        <span class="hljs-bullet">-</span> <span class="hljs-string">"M03: Users"</span>
+      <span class="hljs-attr">responses:</span>
+        <span class="hljs-attr">'200':</span>
+          <span class="hljs-attr">description:</span> <span class="hljs-string">Ok</span>
+        <span class="hljs-attr">default:</span>
+          <span class="hljs-attr">description:</span> <span class="hljs-string">Unexpected</span> <span class="hljs-string">error</span>
+
+
+  <span class="hljs-string">/api/invite/delete:</span>
+    <span class="hljs-attr">delete:</span>
+      <span class="hljs-attr">operationId:</span> <span class="hljs-string">R303</span>
+      <span class="hljs-attr">summary:</span> <span class="hljs-string">"R304: Cancel Invitation Action."</span>
+      <span class="hljs-attr">description:</span> <span class="hljs-string">"Cancel Invitation sent by a event manager."</span>
+      <span class="hljs-attr">tags:</span>
+        <span class="hljs-bullet">-</span> <span class="hljs-string">"M03: Users"</span>
+      <span class="hljs-attr">parameters:</span>
+        <span class="hljs-bullet">-</span> <span class="hljs-attr">in:</span> <span class="hljs-string">path</span>
+          <span class="hljs-attr">name:</span> <span class="hljs-string">id</span>
+          <span class="hljs-attr">schema:</span>
+            <span class="hljs-attr">type:</span> <span class="hljs-string">integer</span>
+          <span class="hljs-attr">required:</span> <span class="hljs-literal">true</span>
+
+      <span class="hljs-attr">responses:</span>
+        <span class="hljs-attr">'200':</span>
+          <span class="hljs-attr">description:</span> <span class="hljs-string">OK</span>
+        <span class="hljs-attr">default:</span>
+          <span class="hljs-attr">description:</span> <span class="hljs-string">Unexpected</span> <span class="hljs-string">error</span>
+
+
+  <span class="hljs-string">/api/give_ticket/delete:</span>
+    <span class="hljs-attr">post:</span>
+      <span class="hljs-attr">operationId:</span> <span class="hljs-string">R305</span>
+      <span class="hljs-attr">summary:</span> <span class="hljs-string">"R305: Cancel a ticket."</span>
+      <span class="hljs-attr">description:</span> <span class="hljs-string">"Cancel a ticket that was sent to a user. Access OWR."</span>
+      <span class="hljs-attr">tags:</span>
+        <span class="hljs-bullet">-</span> <span class="hljs-string">"M03: Users"</span>
+      <span class="hljs-attr">responses:</span>
+        <span class="hljs-attr">"302":</span>
+          <span class="hljs-attr">description:</span> <span class="hljs-string">"Redirect after cancelation."</span>
+          <span class="hljs-attr">headers:</span>
+            <span class="hljs-attr">Location:</span>
+              <span class="hljs-attr">schema:</span>
+                <span class="hljs-attr">type:</span> <span class="hljs-string">string</span>
+              <span class="hljs-attr">examples:</span>
+                <span class="hljs-attr">302Success:</span>
+                  <span class="hljs-attr">description:</span> <span class="hljs-string">"Event deleted with success. Redirect [UI21: Event](https://git.fe.up.pt/lbaw/lbaw2223/lbaw2224/-/wikis/uploads/87338724ad3f9faaa79c7cdadc14df96/event.png)."</span>
+                  <span class="hljs-attr">value:</span> <span class="hljs-string">"/event/{id}"</span>
+                <span class="hljs-attr">302Failure:</span>
+                  <span class="hljs-attr">description:</span> <span class="hljs-string">"Couldn't delete the event. Redirect [UI21: Event](https://git.fe.up.pt/lbaw/lbaw2223/lbaw2224/-/wikis/uploads/87338724ad3f9faaa79c7cdadc14df96/event.png)."</span>
+                  <span class="hljs-attr">value:</span> <span class="hljs-string">"/event/{id}"</span>
+
+
+  <span class="hljs-comment"># M04: Administration</span>
+
+  <span class="hljs-string">/admin:</span>
+    <span class="hljs-attr">get:</span>
+      <span class="hljs-attr">operationId:</span> <span class="hljs-string">R401</span>
+      <span class="hljs-attr">summary:</span> <span class="hljs-string">"R401: View Admin dashboard."</span>
+      <span class="hljs-attr">description:</span> <span class="hljs-string">"Display admin dashboard"</span>
+      <span class="hljs-attr">tags:</span> 
+        <span class="hljs-bullet">-</span> <span class="hljs-string">"M04: Administration"</span>
+      <span class="hljs-attr">responses:</span>
+        <span class="hljs-attr">"200":</span>
+          <span class="hljs-attr">description:</span> <span class="hljs-string">"OK. Show dashboard page."</span>
+
+  <span class="hljs-string">/admin/users:</span>
+    <span class="hljs-attr">get:</span>
+      <span class="hljs-attr">operationId:</span> <span class="hljs-string">R402</span>
+      <span class="hljs-attr">summary:</span> <span class="hljs-string">"R402: View users."</span>
+      <span class="hljs-attr">description:</span> <span class="hljs-string">"Display users for the admin."</span>
+      <span class="hljs-attr">tags:</span> 
+        <span class="hljs-bullet">-</span> <span class="hljs-string">"M04: Administration"</span>
+      <span class="hljs-attr">responses:</span>
+        <span class="hljs-attr">"200":</span>
+          <span class="hljs-attr">description:</span> <span class="hljs-string">"OK. Show page with users."</span>
+  
+  <span class="hljs-string">/admin/users/{id}:</span>
+    <span class="hljs-attr">get:</span>
+      <span class="hljs-attr">operationId:</span> <span class="hljs-string">R403</span>
+      <span class="hljs-attr">summary:</span> <span class="hljs-string">"R403: View a specific user."</span>
+      <span class="hljs-attr">description:</span> <span class="hljs-string">"See a user profile."</span>
+      <span class="hljs-attr">tags:</span> 
+        <span class="hljs-bullet">-</span> <span class="hljs-string">"M04: Administration"</span>
+      <span class="hljs-attr">parameters:</span>
+        <span class="hljs-bullet">-</span> <span class="hljs-attr">in:</span> <span class="hljs-string">path</span>
+          <span class="hljs-attr">name:</span> <span class="hljs-string">id</span>
+          <span class="hljs-attr">schema:</span>
+            <span class="hljs-attr">type:</span> <span class="hljs-string">integer</span>
+          <span class="hljs-attr">required:</span> <span class="hljs-literal">true</span>
+      <span class="hljs-attr">responses:</span>
+        <span class="hljs-attr">"200":</span>
+          <span class="hljs-attr">description:</span> <span class="hljs-string">"OK. Show page with users."</span>
+
+  <span class="hljs-string">/admin/users/{id}/edit:</span>
+    <span class="hljs-attr">get:</span>
+      <span class="hljs-attr">operationId:</span> <span class="hljs-string">R404</span>
+      <span class="hljs-attr">summary:</span> <span class="hljs-string">"R404: Get a form to edit user profile."</span>
+      <span class="hljs-attr">description:</span> <span class="hljs-string">"Get user profile."</span>
+      <span class="hljs-attr">tags:</span> 
+        <span class="hljs-bullet">-</span> <span class="hljs-string">"M04: Administration"</span>
+      <span class="hljs-attr">parameters:</span>
+        <span class="hljs-bullet">-</span> <span class="hljs-attr">in:</span> <span class="hljs-string">path</span>
+          <span class="hljs-attr">name:</span> <span class="hljs-string">id</span>
+          <span class="hljs-attr">schema:</span>
+            <span class="hljs-attr">type:</span> <span class="hljs-string">integer</span>
+          <span class="hljs-attr">required:</span> <span class="hljs-literal">true</span>
+      <span class="hljs-attr">responses:</span>
+        <span class="hljs-attr">"200":</span>
+          <span class="hljs-attr">description:</span> <span class="hljs-string">"OK. Show page with users."</span>
+
+    <span class="hljs-attr">put:</span>
+      <span class="hljs-attr">operationId:</span> <span class="hljs-string">R405</span>
+      <span class="hljs-attr">summary:</span> <span class="hljs-string">"R405: Edit user profile."</span>
+      <span class="hljs-attr">description:</span> <span class="hljs-string">"Process the form information to edit the profile of a user."</span>
+      <span class="hljs-attr">tags:</span>
+        <span class="hljs-bullet">-</span> <span class="hljs-string">"M04: Administration"</span>
+      <span class="hljs-attr">requestBody:</span>
+        <span class="hljs-attr">required:</span> <span class="hljs-literal">true</span>
+        <span class="hljs-attr">content:</span>
+          <span class="hljs-attr">application/x-www-form-urlencoded:</span>
+            <span class="hljs-attr">schema:</span>
+              <span class="hljs-attr">type:</span> <span class="hljs-string">object</span>
+              <span class="hljs-attr">properties:</span>
+                <span class="hljs-attr">name:</span>
+                  <span class="hljs-attr">type:</span> <span class="hljs-string">string</span>
+                <span class="hljs-attr">description:</span>
+                  <span class="hljs-attr">type:</span> <span class="hljs-string">string</span>
+                <span class="hljs-attr">image:</span>
+                  <span class="hljs-attr">type:</span> <span class="hljs-string">string</span>
+                  <span class="hljs-attr">format:</span> <span class="hljs-string">binary</span>
+      <span class="hljs-attr">responses:</span>
+        <span class="hljs-attr">"302":</span>
+          <span class="hljs-attr">description:</span> <span class="hljs-string">"Redirect after processing user profile edition."</span>
+          <span class="hljs-attr">headers:</span>
+            <span class="hljs-attr">Location:</span>
+              <span class="hljs-attr">schema:</span>
+                <span class="hljs-attr">type:</span> <span class="hljs-string">string</span>
+              <span class="hljs-attr">examples:</span>
+                <span class="hljs-attr">302Success:</span>
+                  <span class="hljs-attr">description:</span> <span class="hljs-string">"Profile changes saved. Redirect to user profile page."</span>
+                  <span class="hljs-attr">value:</span> <span class="hljs-string">/admin/users/{id}</span>
+                <span class="hljs-attr">302Failure:</span> 
+                  <span class="hljs-attr">description:</span> <span class="hljs-string">"Couldn't dave settings. Redirect to settings page."</span>
+                  <span class="hljs-attr">value:</span> <span class="hljs-string">/admin/users/{id}/edit</span>
+
+
+  <span class="hljs-string">/admin/users/{id}/delete:</span>
+    <span class="hljs-attr">delete:</span>
+      <span class="hljs-attr">operationId:</span> <span class="hljs-string">R406</span>
+      <span class="hljs-attr">summary:</span> <span class="hljs-string">"R406: Delete user account."</span>
+      <span class="hljs-attr">description:</span> <span class="hljs-string">"Remove user from the system."</span>
+      <span class="hljs-attr">tags:</span>
+        <span class="hljs-bullet">-</span> <span class="hljs-string">"M04: Administration"</span>
+      <span class="hljs-attr">parameters:</span>
+        <span class="hljs-bullet">-</span> <span class="hljs-attr">in:</span> <span class="hljs-string">path</span>
+          <span class="hljs-attr">name:</span> <span class="hljs-string">id</span>
+          <span class="hljs-attr">schema:</span>
+            <span class="hljs-attr">type:</span> <span class="hljs-string">integer</span>
+          <span class="hljs-attr">required:</span> <span class="hljs-literal">true</span>
+      <span class="hljs-attr">responses:</span>
+        <span class="hljs-attr">'200':</span>
+          <span class="hljs-attr">description:</span> <span class="hljs-string">OK</span>
+        <span class="hljs-attr">default:</span>
+          <span class="hljs-attr">description:</span> <span class="hljs-string">Unexpected</span> <span class="hljs-string">error</span>
+
+
+  <span class="hljs-string">/admin/create:</span>
+    <span class="hljs-attr">get:</span>
+      <span class="hljs-attr">operationId:</span> <span class="hljs-string">R407</span>
+      <span class="hljs-attr">summary:</span> <span class="hljs-string">"R407: Get create admin account form."</span>
+      <span class="hljs-attr">description:</span> <span class="hljs-string">"Get form to create a new admin."</span>
+      <span class="hljs-attr">tags:</span>
+        <span class="hljs-bullet">-</span> <span class="hljs-string">"M04: AAdministration"</span>
+      <span class="hljs-attr">parameters:</span>
+        <span class="hljs-bullet">-</span> <span class="hljs-attr">in:</span> <span class="hljs-string">path</span>
+          <span class="hljs-attr">name:</span> <span class="hljs-string">id</span>
+          <span class="hljs-attr">schema:</span>
+            <span class="hljs-attr">type:</span> <span class="hljs-string">integer</span>
+          <span class="hljs-attr">required:</span> <span class="hljs-literal">true</span>
+      <span class="hljs-attr">responses:</span>
+        <span class="hljs-attr">"200":</span>
+          <span class="hljs-attr">description:</span> <span class="hljs-string">"Ok. Show admin creation account form."</span>
+    
+    <span class="hljs-attr">post:</span>
+      <span class="hljs-attr">operationId:</span> <span class="hljs-string">R408</span>
+      <span class="hljs-attr">summary:</span> <span class="hljs-string">"R408: Create admin account"</span>
+      <span class="hljs-attr">description:</span> <span class="hljs-string">"Processes the form information to create a new admin. Access: USR"</span>
+      <span class="hljs-attr">tags:</span>
+        <span class="hljs-bullet">-</span> <span class="hljs-string">"M04: Administration"</span>
+
+      <span class="hljs-attr">requestBody:</span>
+        <span class="hljs-attr">required:</span> <span class="hljs-literal">true</span>
+        <span class="hljs-attr">content:</span>
+          <span class="hljs-attr">application/x-www-form-urlencoded:</span>
+            <span class="hljs-attr">schema:</span>
+              <span class="hljs-attr">type:</span> <span class="hljs-string">object</span>
+              <span class="hljs-attr">properties:</span>
+                <span class="hljs-attr">name:</span>
+                  <span class="hljs-attr">type:</span> <span class="hljs-string">string</span>
+                <span class="hljs-attr">email:</span>
+                  <span class="hljs-attr">type:</span> <span class="hljs-string">string</span>
+                <span class="hljs-attr">password:</span>
+                  <span class="hljs-attr">type:</span> <span class="hljs-string">string</span>
+                <span class="hljs-attr">admin:</span>
+                  <span class="hljs-attr">type:</span> <span class="hljs-string">boolean</span>
+              <span class="hljs-attr">required:</span>
+                <span class="hljs-bullet">-</span> <span class="hljs-string">name</span>
+                <span class="hljs-bullet">-</span> <span class="hljs-string">password</span>
+                <span class="hljs-bullet">-</span> <span class="hljs-string">admin</span>
+
+      <span class="hljs-attr">responses:</span>
+        <span class="hljs-attr">"302":</span>
+          <span class="hljs-attr">description:</span> <span class="hljs-string">'Redirect after processing the account information.'</span>
+          <span class="hljs-attr">headers:</span>
+            <span class="hljs-attr">Location:</span>
+              <span class="hljs-attr">schema:</span>
+                <span class="hljs-attr">type:</span> <span class="hljs-string">string</span>
+              <span class="hljs-attr">examples:</span>
+                <span class="hljs-attr">302Success:</span>
+                  <span class="hljs-attr">description:</span> <span class="hljs-string">"Admin account create. Redirect to admin dashboard page."</span>
+                  <span class="hljs-attr">value:</span> <span class="hljs-string">"/admin"</span>
+                <span class="hljs-attr">302Failure:</span>
+                  <span class="hljs-attr">description:</span> <span class="hljs-string">"Couldn't create admin account. Redirect to creation admin acount page."</span>
+                  <span class="hljs-attr">value:</span> <span class="hljs-string">"/admin/create"</span>
+
+  <span class="hljs-comment"># Static Pages  </span>
+  <span class="hljs-string">/about:</span>
+    <span class="hljs-attr">get:</span>
+      <span class="hljs-attr">operationId:</span> <span class="hljs-string">R504</span>
+      <span class="hljs-attr">summary:</span> <span class="hljs-string">"R504: Display about page"</span>
+      <span class="hljs-attr">description:</span> <span class="hljs-string">"Display about page. Access: PUB"</span>
+      <span class="hljs-attr">tags:</span>
+        <span class="hljs-bullet">-</span> <span class="hljs-string">"M05: Static Pages"</span>
+      <span class="hljs-attr">responses:</span>
+        <span class="hljs-attr">"200":</span>
+          <span class="hljs-attr">description:</span> <span class="hljs-string">"Ok. Show [UI51: About](https://git.fe.up.pt/lbaw/lbaw2223/lbaw2224/-/wikis/uploads/bbe325c81b38fa66bfc5aefa5519edb1/about.png)."</span>
+
+  <span class="hljs-string">/faq:</span>
+    <span class="hljs-attr">get:</span>
+      <span class="hljs-attr">operationId:</span> <span class="hljs-string">R502</span>
+      <span class="hljs-attr">summary:</span> <span class="hljs-string">"R502: Display faq page"</span>
+      <span class="hljs-attr">description:</span> <span class="hljs-string">"Display help page. Access: PUB"</span>
+      <span class="hljs-attr">tags:</span>
+        <span class="hljs-bullet">-</span> <span class="hljs-string">"M05: Static Pages"</span>
+      <span class="hljs-attr">responses:</span>
+        <span class="hljs-attr">"200":</span>
+          <span class="hljs-attr">description:</span> <span class="hljs-string">"Ok. Show [UI52: FAQs](https://git.fe.up.pt/lbaw/lbaw2223/lbaw2224/-/wikis/uploads/e2914cb42eba85596b1f118ab07ac026/faqs.png)."</span>
+
+  <span class="hljs-string">/contact:</span>
+    <span class="hljs-attr">get:</span>
+      <span class="hljs-attr">operationId:</span> <span class="hljs-string">R505</span>
+      <span class="hljs-attr">summary:</span> <span class="hljs-string">"R505: Display contacts page."</span>
+      <span class="hljs-attr">description:</span> <span class="hljs-string">"Display contacts page. Access: PUB"</span>
+      <span class="hljs-attr">tags:</span>
+        <span class="hljs-bullet">-</span> <span class="hljs-string">"M05: Static Pages"</span>
+      <span class="hljs-attr">responses:</span>
+        <span class="hljs-attr">"200":</span>
+          <span class="hljs-attr">description:</span> <span class="hljs-string">"Ok. Show [UI53: Contacts](https://git.fe.up.pt/lbaw/lbaw2223/lbaw2224/-/wikis/uploads/1f92f5d7788448f032927bd2bb4e899f/contacts.png)."</span>
+    
+    <span class="hljs-attr">post:</span>
+      <span class="hljs-attr">operationId:</span> <span class="hljs-string">R506</span>
+      <span class="hljs-attr">summary:</span> <span class="hljs-string">"R506: Process information used in the contacts page."</span>
+      <span class="hljs-attr">tags:</span>
+        <span class="hljs-bullet">-</span> <span class="hljs-string">"M05: Static Pages"</span>
+
+      <span class="hljs-attr">requestBody:</span>
+        <span class="hljs-attr">required:</span> <span class="hljs-literal">true</span>
+        <span class="hljs-attr">content:</span>
+          <span class="hljs-attr">application/x-www-form-urlencoded:</span>
+            <span class="hljs-attr">schema:</span>
+              <span class="hljs-attr">type:</span> <span class="hljs-string">object</span>
+              <span class="hljs-attr">properties:</span>
+                <span class="hljs-attr">name:</span>
+                  <span class="hljs-attr">type:</span> <span class="hljs-string">string</span>
+                <span class="hljs-attr">email:</span>
+                  <span class="hljs-attr">type:</span> <span class="hljs-string">string</span>
+                <span class="hljs-attr">subject:</span>
+                  <span class="hljs-attr">type:</span> <span class="hljs-string">string</span>
+                <span class="hljs-attr">content:</span>
+                  <span class="hljs-attr">type:</span> <span class="hljs-string">string</span>
+              <span class="hljs-attr">required:</span>
+                <span class="hljs-bullet">-</span> <span class="hljs-string">name</span>
+                <span class="hljs-bullet">-</span> <span class="hljs-string">email</span>
+                <span class="hljs-bullet">-</span> <span class="hljs-string">content</span>
+
+      <span class="hljs-attr">responses:</span>
+        <span class="hljs-attr">"302":</span>
+          <span class="hljs-attr">description:</span> <span class="hljs-string">'Redirect after processing the contanct us information.'</span>
+          <span class="hljs-attr">headers:</span>
+            <span class="hljs-attr">Location:</span>
+              <span class="hljs-attr">schema:</span>
+                <span class="hljs-attr">type:</span> <span class="hljs-string">string</span>
+              <span class="hljs-attr">examples:</span>
+                <span class="hljs-attr">302Success:</span>
+                  <span class="hljs-attr">description:</span> <span class="hljs-string">"Information sent. Redirect to [UI02: Homepage Authenticated user](https://git.fe.up.pt/lbaw/lbaw2223/lbaw2224/-/wikis/uploads/8d65ae9b518826f462eabc60eeec63a2/homepage_auth.png)."</span>
+                  <span class="hljs-attr">value:</span> <span class="hljs-string">"/"</span>
+                <span class="hljs-attr">302Failure:</span>
+                  <span class="hljs-attr">description:</span> <span class="hljs-string">"Couldn't sent information. Redirect [UI53: Contacts](https://git.fe.up.pt/lbaw/lbaw2223/lbaw2224/-/wikis/uploads/1f92f5d7788448f032927bd2bb4e899f/contacts.png)."</span>
+                  <span class="hljs-attr">value:</span> <span class="hljs-string">"/contact"</span>  
+  
+  
+</div></code></pre>
+<hr>
+<h2 id="a8-vertical-prototype">A8: Vertical prototype</h2>
+<p>The Vertical Prototype includes the implementation of user stories and aims to validate the architecture presented, also serving to gain familiarity with the technologies used in the project.</p>
+<h3 id="1-implemented-features">1. Implemented Features</h3>
+<h4 id="11-implemented-user-stories">1.1. Implemented User Stories</h4>
+<blockquote>
+<p>Identify the user stories that were implemented in the prototype.</p>
+</blockquote>
+<table>
+<thead>
+<tr>
+<th>User Story</th>
+<th>Name</th>
+<th>Priority</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>US101</td>
+<td>See Home Page</td>
+<td>High</td>
+<td>As a User, I want to see the home page, so that I can start to interact with the system</td>
+</tr>
+<tr>
+<td>US102</td>
+<td>See FAQ Page</td>
+<td>High</td>
+<td>As a User, I want to be able to access a page where there are frequently asked questions answered so that I can rapidly solve a common problem</td>
+</tr>
+<tr>
+<td>US103</td>
+<td>See About Page</td>
+<td>High</td>
+<td>As a User, I want to be able to consult a page where I can learn about the app's history, and guidelines</td>
+</tr>
+<tr>
+<td>US104</td>
+<td>See Contact Page</td>
+<td>High</td>
+<td>As a User, I want to be able to access the contact page, so I can send a help report</td>
+</tr>
+<tr>
+<td>US105</td>
+<td>Search</td>
+<td>High</td>
+<td>As a User, I want to be able to search by keywords using the search bar, so that I can browse events with a specific word</td>
+</tr>
+<tr>
+<td>US106</td>
+<td>Browse</td>
+<td>High</td>
+<td>As a User, I want to be able to browse through the public events available, so that I can see what events are available without any filtering</td>
+</tr>
+<tr>
+<td>US107</td>
+<td>View</td>
+<td>High</td>
+<td>As a User, I want to be able to view the page of an event, so that I can see that event information</td>
+</tr>
+<tr>
+<td>US201</td>
+<td>Sign-in</td>
+<td>High</td>
+<td>As a Visitor, I want to sign into the system using a pre-existing account</td>
+</tr>
+<tr>
+<td>US202</td>
+<td>Sign-up</td>
+<td>High</td>
+<td>As a Visitor, I want to create an account to use in the system</td>
+</tr>
+<tr>
+<td>US301</td>
+<td>Log out</td>
+<td>High</td>
+<td>As an Authenticated User, I want to log out of my session, so I can share the same device with other users</td>
+</tr>
+<tr>
+<td>US302</td>
+<td>See Profiles</td>
+<td>High</td>
+<td>As an Authenticated User, I want to see users' profiles, so I can see more details about them</td>
+</tr>
+<tr>
+<td>US303</td>
+<td>Edit Account</td>
+<td>High</td>
+<td>As an Authenticated User, I want to edit my account, so I can update my details</td>
+</tr>
+<tr>
+<td>US305</td>
+<td>See Events</td>
+<td>High</td>
+<td>As an Authenticated User, I want to see the events I'm attending, so I can attend them</td>
+</tr>
+<tr>
+<td>US306</td>
+<td>Create Event</td>
+<td>High</td>
+<td>As an Authenticate user, I want to be able to create an event, so I can become an event manager</td>
+</tr>
+<tr>
+<td>US307</td>
+<td>Invite</td>
+<td>High</td>
+<td>As an Authenticated User, I want to be able to invite other users to an event, so that I can share the event with them</td>
+</tr>
+<tr>
+<td>US313</td>
+<td>Manage Invitations Received</td>
+<td>Low</td>
+<td>As an Authenticated User, I want to be able to manage the invitations I received, so that I can accept or decline them</td>
+</tr>
+<tr>
+<td>US403</td>
+<td>Vote</td>
+<td>High</td>
+<td>As an Event Attendee, I want to be able to vote in the comments, so that I can help with some of the decisions</td>
+</tr>
+<tr>
+<td>US405</td>
+<td>View Messages</td>
+<td>High</td>
+<td>As an Event Attendee, I want to be able to view the event messages, so that I can keep up with an event</td>
+</tr>
+<tr>
+<td>US501</td>
+<td>Give Ticket</td>
+<td>High</td>
+<td>As an Event Manager, I want to be able to give tickets to other users, so that they can attend</td>
+</tr>
+<tr>
+<td>US502</td>
+<td>Edit Event</td>
+<td>High</td>
+<td>As an Event Manager, I want to be able to edit the details of the events I have created, so that I can change the details of an event</td>
+</tr>
+<tr>
+<td>US503</td>
+<td>Manage Event Attendees</td>
+<td>High</td>
+<td>As an Event Manager, I want to be able to manage the attendees of an event, so that I can remove them if necessary</td>
+</tr>
+<tr>
+<td>US505</td>
+<td>Cancel Event</td>
+<td>Medium</td>
+<td>As an Event Manager, I want to be able to cancel the event I have created, so that I can delete an event that is no longer going to take place</td>
+</tr>
+<tr>
+<td>US508</td>
+<td>Manage Invitations Sent</td>
+<td>Low</td>
+<td>As an Event Manager, I want to be able to manage the invitations I sent, so that I can cancel them if necessary</td>
+</tr>
+<tr>
+<td>US601</td>
+<td>Ban user</td>
+<td>High</td>
+<td>As an Administrator, I want to be able to ban users, so that I can make sure the users using the platform are following the guidelines</td>
+</tr>
+<tr>
+<td>US602</td>
+<td>View</td>
+<td>High</td>
+<td>As an Administrator, I want to be able to view an event’s details, so that I can make sure the event is following the guidelines</td>
+</tr>
+<tr>
+<td>US603</td>
+<td>Browse</td>
+<td>High</td>
+<td>As an Administrator, I want to be able to browse all the events, so that I can make sure every event is following the guidelines</td>
+</tr>
+<tr>
+<td>US503</td>
+<td>Edit</td>
+<td>High</td>
+<td>As an Event Manager, I want to be able to edit the details of the events I have created, so that I can change the details of an event</td>
+</tr>
+<tr>
+<td>US605</td>
+<td>Remove Event</td>
+<td>Medium</td>
+<td>As an Administrator, I want to be able to remove an event, so that I can make sure every event is following the guidelines</td>
+</tr>
+</tbody>
+</table>
+<h4 id="12-implemented-web-resources">1.2. Implemented Web Resources</h4>
+<blockquote>
+<p>Module M01: Authentication and Profile</p>
+</blockquote>
+<table>
+<thead>
+<tr>
+<th>Web Resource Reference</th>
+<th>URL</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>R101: Login Form</td>
+<td>GET <a href="http://lbaw2224.lbaw.fe.up.pt/login">/login</a></td>
+</tr>
+<tr>
+<td>R1O2: Login Action</td>
+<td>POST /login</td>
+</tr>
+<tr>
+<td>R103: Logout Action</td>
+<td>POST /logout</td>
+</tr>
+<tr>
+<td>R104: Register Form</td>
+<td>GET <a href="http://lbaw2224.lbaw.fe.up.pt/register">/register</a></td>
+</tr>
+<tr>
+<td>R105: Register Action</td>
+<td>POST /register</td>
+</tr>
+<tr>
+<td>R106: View Profile</td>
+<td>GET <a href="http://lbaw2224.lbaw.fe.up.pt/profile/101">/profile/{id}</a></td>
+</tr>
+<tr>
+<td>R107: Edit Profile Form</td>
+<td>GET <a href="http://lbaw2224.lbaw.fe.up.pt/profile/101/edit">/profile/{id}/edit</a></td>
+</tr>
+<tr>
+<td>R108: Edit Profile Action</td>
+<td>PUT /profile/{id}/edit</td>
+</tr>
+<tr>
+<td>R109: Accept Invite</td>
+<td>GET <a href="http://lbaw2224.lbaw.fe.up.pt/profile/101/20/accept_invitation">profile/{id}/{invite_id}/accept_invitation</a></td>
+</tr>
+<tr>
+<td>R110: Ignore Invitation</td>
+<td>GET <a href="http://lbaw2224.lbaw.fe.up.pt/profile/101/20/ignore_invitation">profile/{id}/{invite_id}/ignore_invitation</a></td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p>Module M02: Events</p>
+</blockquote>
+<table>
+<thead>
+<tr>
+<th>Web Resource Reference</th>
+<th>URL</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>R201: Browse Events</td>
+<td>GET <a href="http://lbaw2224.lbaw.fe.up.pt/">/</a></td>
+</tr>
+<tr>
+<td>R202: View Event</td>
+<td>GET <a href="http://lbaw2224.lbaw.fe.up.pt/event/1">/event/{id}</a></td>
+</tr>
+<tr>
+<td>R203: Search Events</td>
+<td>GET <a href="http://lbaw2224.lbaw.fe.up.pt/search?query=%22%22">/search</a></td>
+</tr>
+<tr>
+<td>R204: Vote Action</td>
+<td>POST /api/vote</td>
+</tr>
+<tr>
+<td>R205: Cancel Event Action</td>
+<td>DELETE /event/{id}/delete_event</td>
+</tr>
+<tr>
+<td>R206: Edit Event Form</td>
+<td>GET <a href="http://lbaw2224.lbaw.fe.up.pt/event/1/event_settings">/event/{id}/event_settings</a></td>
+</tr>
+<tr>
+<td>R207: Edit Event Action</td>
+<td>POST /event/{id}/event_settings</td>
+</tr>
+<tr>
+<td>R208: Manage Event Attendees</td>
+<td>GET <a href="http://lbaw2224.lbaw.fe.up.pt/event/1/event_participants">/event/{id}/event_participants</a></td>
+</tr>
+<tr>
+<td>R209: Create Event Form</td>
+<td>GET [/create_event]</td>
+</tr>
+<tr>
+<td>R210  : Create Event Action</td>
+<td>PUT [/create_event]</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p>Module M03: Users</p>
+</blockquote>
+<table>
+<thead>
+<tr>
+<th>Web Resource Reference</th>
+<th>URL</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>R301: Invite Action</td>
+<td>POST /api/invite</td>
+</tr>
+<tr>
+<td>R302: Give Ticket Action</td>
+<td>POST /api/give_ticket</td>
+</tr>
+<tr>
+<td>R303: Cancel Invitation Action</td>
+<td>DELETE /api/invite/delete</td>
+</tr>
+<tr>
+<td>R304: Cancel Ticket Action</td>
+<td>DELETE /api/give_ticket/delete</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p>Module M04: Administration</p>
+</blockquote>
+<table>
+<thead>
+<tr>
+<th>Web Resource Reference</th>
+<th>URL</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>R401: View Admin Dashboard</td>
+<td>GET <a href="http://lbaw2224.lbaw.fe.up.pt/admin">/admin</a></td>
+</tr>
+<tr>
+<td>R402: View Users</td>
+<td>GET <a href="http://lbaw2224.lbaw.fe.up.pt/admin/users">/admin/users</a></td>
+</tr>
+<tr>
+<td>R403: Search Users</td>
+<td>GET <a href="http://lbaw2224.lbaw.fe.up.pt/admin/users?query=%22%22">/admin/users</a></td>
+</tr>
+<tr>
+<td>R404: View User Profile</td>
+<td>GET <a href="http://lbaw2224.lbaw.fe.up.pt/admin/users/101">/admin/users/{id}</a></td>
+</tr>
+<tr>
+<td>R405: Edit User Profile Form</td>
+<td>GET <a href="http://lbaw2224.lbaw.fe.up.pt/admin/users/101/edit">/admin/users/{id}/edit</a></td>
+</tr>
+<tr>
+<td>R406: Edit User Profile Action</td>
+<td>PUT /admin/users/{id}/edit</td>
+</tr>
+<tr>
+<td>R407: Delete User Action</td>
+<td>DELETE /admin/users/{id}/delete</td>
+</tr>
+<tr>
+<td>R408: Create Account Form</td>
+<td>GET <a href="http://lbaw2224.lbaw.fe.up.pt/admin/create">/admin/create</a></td>
+</tr>
+<tr>
+<td>R409: Create Account Action</td>
+<td>POST /admin/create</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p>Module M05: Static Pages</p>
+</blockquote>
+<table>
+<thead>
+<tr>
+<th>Web Resource Reference</th>
+<th>URL</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>R501: Display About Page</td>
+<td>GET <a href="http://lbaw2224.lbaw.fe.up.pt/about">/about</a></td>
+</tr>
+<tr>
+<td>R502: Display FAQ Page</td>
+<td>GET <a href="http://lbaw2224.lbaw.fe.up.pt/faq">/faq</a></td>
+</tr>
+<tr>
+<td>R503: Display Contact Page</td>
+<td>GET <a href="http://lbaw2224.lbaw.fe.up.pt/contact">/contact</a></td>
+</tr>
+<tr>
+<td>R504: Submit Contact Form</td>
+<td>POST /contact</td>
+</tr>
+</tbody>
+</table>
+<h3 id="2-prototype">2. Prototype</h3>
+<blockquote>
+<p>URL of the prototype plus user credentials necessary to test all features.
+Link to the prototype source code in the group's git repository.</p>
+</blockquote>
+<p>The prototype is available at http://lbaw2224.lbaw.fe.up.pt/login</p>
+<p>Credentials:</p>
+<ul>
+<li>admin user: admin1@fe.up.pt/admin1</li>
+<li>regular user: johndoe@fe.up.pt/johndoe</li>
+</ul>
+<p>The source code is available at
+https://git.fe.up.pt/lbaw/lbaw2223/lbaw2224/tree/main/</p>
+<hr>
+<h2 id="revision-history">Revision history</h2>
+<hr>
+<p>GROUP2224, 20/11/2022</p>
+<ul>
+<li>Bernardo António Magalhães Ferreira, up20180658@fe.up.pt</li>
+<li>Telmo Costa Botelho, up201806821@fe.up.pt</li>
+<li>João Luís Cardoso Rodrigo, up201705110@up.pt</li>
+<li>João de Oliveira Gigante Pinheiro, up202008133@up.pt (Editor)</li>
+</ul>
+
+</body>
+</html>
